@@ -1,0 +1,1419 @@
+{
+  "created_at_utc": "2026-11-22T10:37:34.453668+00:00",
+  "dataset": "tshasan/multi-label-web-categorization",
+  "source_sha256": "1b9098ee1fb794200a3d643728e50adb1d1582c7c140c5cf1246ca23b5c2952c",
+  "source_rows": 49399,
+  "split_method": "GroupShuffleSplit grouped by normalized hostname; seed 2026",
+  "train_rows": 29101,
+  "validation_rows": 6364,
+  "test_rows": 6147,
+  "languages": 55,
+  "class_labels": [
+    "Chat",
+    "Education",
+    "Entertainment",
+    "Government",
+    "Health",
+    "News",
+    "Shop",
+    "Technology",
+    "Travel",
+    "Uncategorized",
+    "Work"
+  ],
+  "tfidf_feature_count": 150000,
+  "algorithms": {
+    "complement_nb": "One-vs-rest Complement Naive Bayes, alpha=0.5",
+    "balanced_logistic_c1": "One-vs-rest Logistic Regression, balanced class weights, C=1.0, liblinear",
+    "balanced_logistic_c0_25": "One-vs-rest Logistic Regression, balanced class weights, C=0.25, liblinear",
+    "balanced_logistic_c0_1": "One-vs-rest Logistic Regression, balanced class weights, C=0.1, liblinear"
+  },
+  "model_selection": "Highest validation macro F1, with validation micro F1 as tie-breaker",
+  "validation_results": {
+    "complement_nb": {
+      "algorithm": "One-vs-rest Complement Naive Bayes, alpha=0.5",
+      "train_macro_f1": 0.650338974418252,
+      "train_micro_f1": 0.7046890144045987,
+      "macro_f1": 0.47761719925382007,
+      "micro_f1": 0.5614706371651972,
+      "fit_seconds": 0.4619446999859065,
+      "thresholds": {
+        "Chat": 0.5499999999999999,
+        "Education": 0.5499999999999999,
+        "Entertainment": 0.5499999999999999,
+        "Government": 0.5499999999999999,
+        "Health": 0.25,
+        "News": 0.35,
+        "Shop": 0.3,
+        "Technology": 0.35,
+        "Travel": 0.25,
+        "Uncategorized": 0.49999999999999994,
+        "Work": 0.3
+      }
+    },
+    "balanced_logistic_c1": {
+      "algorithm": "One-vs-rest Logistic Regression, balanced class weights, C=1.0, liblinear",
+      "train_macro_f1": 0.8653549857837226,
+      "train_micro_f1": 0.8589271591807794,
+      "macro_f1": 0.589306341469713,
+      "micro_f1": 0.6435452793834296,
+      "fit_seconds": 10.703031800017925,
+      "thresholds": {
+        "Chat": 0.5499999999999999,
+        "Education": 0.49999999999999994,
+        "Entertainment": 0.49999999999999994,
+        "Government": 0.5499999999999999,
+        "Health": 0.6,
+        "News": 0.5499999999999999,
+        "Shop": 0.5499999999999999,
+        "Technology": 0.44999999999999996,
+        "Travel": 0.49999999999999994,
+        "Uncategorized": 0.6,
+        "Work": 0.6
+      }
+    },
+    "balanced_logistic_c0_25": {
+      "algorithm": "One-vs-rest Logistic Regression, balanced class weights, C=0.25, liblinear",
+      "train_macro_f1": 0.7513977270367285,
+      "train_micro_f1": 0.7486952029783217,
+      "macro_f1": 0.5567591969516457,
+      "micro_f1": 0.6123501248107378,
+      "fit_seconds": 6.8739865999959875,
+      "thresholds": {
+        "Chat": 0.5499999999999999,
+        "Education": 0.49999999999999994,
+        "Entertainment": 0.49999999999999994,
+        "Government": 0.5499999999999999,
+        "Health": 0.6,
+        "News": 0.6,
+        "Shop": 0.49999999999999994,
+        "Technology": 0.49999999999999994,
+        "Travel": 0.5499999999999999,
+        "Uncategorized": 0.5499999999999999,
+        "Work": 0.5499999999999999
+      }
+    },
+    "balanced_logistic_c0_1": {
+      "algorithm": "One-vs-rest Logistic Regression, balanced class weights, C=0.1, liblinear",
+      "train_macro_f1": 0.6648154197888139,
+      "train_micro_f1": 0.6741814644469285,
+      "macro_f1": 0.5301245258904689,
+      "micro_f1": 0.577490774907749,
+      "fit_seconds": 5.186265900003491,
+      "thresholds": {
+        "Chat": 0.5499999999999999,
+        "Education": 0.49999999999999994,
+        "Entertainment": 0.49999999999999994,
+        "Government": 0.49999999999999994,
+        "Health": 0.5499999999999999,
+        "News": 0.5499999999999999,
+        "Shop": 0.49999999999999994,
+        "Technology": 0.49999999999999994,
+        "Travel": 0.5499999999999999,
+        "Uncategorized": 0.5499999999999999,
+        "Work": 0.5499999999999999
+      }
+    }
+  },
+  "selected_model": "balanced_logistic_c1",
+  "test_metrics": {
+    "macro_precision": 0.5770489382619992,
+    "macro_recall": 0.6080907375475232,
+    "macro_f1": 0.5877099821966533,
+    "micro_precision": 0.6031800307744913,
+    "micro_recall": 0.6604268064395358,
+    "micro_f1": 0.6305066571351979,
+    "weighted_precision": 0.6054835646357378,
+    "weighted_recall": 0.6604268064395358,
+    "weighted_f1": 0.6286455519756777,
+    "macro_roc_auc": 0.8758980835694458,
+    "micro_roc_auc": 0.8947677586670857,
+    "subset_accuracy": 0.2755815845127705,
+    "hamming_loss": 0.12230652054956594,
+    "per_label": {
+      "Chat": {
+        "precision": 0.7923728813559322,
+        "recall": 0.7857142857142857,
+        "f1": 0.7890295358649789,
+        "roc_auc": 0.9708757070100127,
+        "support": 476,
+        "confusion_matrix": {
+          "tn": 5573,
+          "fp": 98,
+          "fn": 102,
+          "tp": 374
+        }
+      },
+      "Education": {
+        "precision": 0.621875,
+        "recall": 0.7501346257404415,
+        "f1": 0.6800097632413962,
+        "roc_auc": 0.8571118793251266,
+        "support": 1857,
+        "confusion_matrix": {
+          "tn": 3443,
+          "fp": 847,
+          "fn": 464,
+          "tp": 1393
+        }
+      },
+      "Entertainment": {
+        "precision": 0.6939531057178115,
+        "recall": 0.7561631555356343,
+        "f1": 0.7237237237237237,
+        "roc_auc": 0.8653331915542392,
+        "support": 2231,
+        "confusion_matrix": {
+          "tn": 3172,
+          "fp": 744,
+          "fn": 544,
+          "tp": 1687
+        }
+      },
+      "Government": {
+        "precision": 0.4787077826725404,
+        "recall": 0.5424292845257903,
+        "f1": 0.5085803432137286,
+        "roc_auc": 0.8689481348851805,
+        "support": 601,
+        "confusion_matrix": {
+          "tn": 5191,
+          "fp": 355,
+          "fn": 275,
+          "tp": 326
+        }
+      },
+      "Health": {
+        "precision": 0.5670731707317073,
+        "recall": 0.35094339622641507,
+        "f1": 0.43356643356643354,
+        "roc_auc": 0.8221336172871438,
+        "support": 530,
+        "confusion_matrix": {
+          "tn": 5475,
+          "fp": 142,
+          "fn": 344,
+          "tp": 186
+        }
+      },
+      "News": {
+        "precision": 0.45544554455445546,
+        "recall": 0.5443786982248521,
+        "f1": 0.49595687331536387,
+        "roc_auc": 0.8795025669002755,
+        "support": 507,
+        "confusion_matrix": {
+          "tn": 5310,
+          "fp": 330,
+          "fn": 231,
+          "tp": 276
+        }
+      },
+      "Shop": {
+        "precision": 0.6636931311329171,
+        "recall": 0.6283783783783784,
+        "f1": 0.6455531453362255,
+        "roc_auc": 0.8911289828514792,
+        "support": 1184,
+        "confusion_matrix": {
+          "tn": 4586,
+          "fp": 377,
+          "fn": 440,
+          "tp": 744
+        }
+      },
+      "Technology": {
+        "precision": 0.5817535545023697,
+        "recall": 0.7178362573099415,
+        "f1": 0.6426701570680629,
+        "roc_auc": 0.8635780442946664,
+        "support": 1368,
+        "confusion_matrix": {
+          "tn": 4073,
+          "fp": 706,
+          "fn": 386,
+          "tp": 982
+        }
+      },
+      "Travel": {
+        "precision": 0.43455497382198954,
+        "recall": 0.5123456790123457,
+        "f1": 0.4702549575070821,
+        "roc_auc": 0.8812049068932691,
+        "support": 324,
+        "confusion_matrix": {
+          "tn": 5607,
+          "fp": 216,
+          "fn": 158,
+          "tp": 166
+        }
+      },
+      "Uncategorized": {
+        "precision": 0.5252293577981652,
+        "recall": 0.6090425531914894,
+        "f1": 0.5640394088669951,
+        "roc_auc": 0.8732968090052128,
+        "support": 1128,
+        "confusion_matrix": {
+          "tn": 4398,
+          "fp": 621,
+          "fn": 441,
+          "tp": 687
+        }
+      },
+      "Work": {
+        "precision": 0.5328798185941043,
+        "recall": 0.4916317991631799,
+        "f1": 0.5114254624591947,
+        "roc_auc": 0.8617650792572982,
+        "support": 478,
+        "confusion_matrix": {
+          "tn": 5463,
+          "fp": 206,
+          "fn": 243,
+          "tp": 235
+        }
+      }
+    }
+  },
+  "top_feature_weights": {
+    "Chat": {
+      "positive_terms": [
+        {
+          "term": "forum",
+          "weight": 18.787315455620895
+        },
+        {
+          "term": "faq",
+          "weight": 11.610207144243102
+        },
+        {
+          "term": "chat",
+          "weight": 8.556641810605715
+        },
+        {
+          "term": "forums",
+          "weight": 7.680799898223939
+        },
+        {
+          "term": "dating",
+          "weight": 5.760719042466684
+        },
+        {
+          "term": "phpbb",
+          "weight": 5.749977169015093
+        },
+        {
+          "term": "utc",
+          "weight": 5.048333390536091
+        },
+        {
+          "term": "re",
+          "weight": 4.977370980650686
+        },
+        {
+          "term": "gmt",
+          "weight": 4.512645490274183
+        },
+        {
+          "term": "2ch",
+          "weight": 4.4973567398347685
+        },
+        {
+          "term": "bbs",
+          "weight": 4.479881156496976
+        },
+        {
+          "term": "login",
+          "weight": 4.24563697067851
+        }
+      ],
+      "negative_terms": [
+        {
+          "term": "of",
+          "weight": -3.8776997203538457
+        },
+        {
+          "term": "home",
+          "weight": -3.568564801620264
+        },
+        {
+          "term": "and",
+          "weight": -3.147283204715027
+        },
+        {
+          "term": "2024",
+          "weight": -3.031189710003858
+        },
+        {
+          "term": "av",
+          "weight": -2.8806673753254755
+        },
+        {
+          "term": "en",
+          "weight": -2.825884492257037
+        },
+        {
+          "term": "de",
+          "weight": -2.7859652562047246
+        },
+        {
+          "term": "index of",
+          "weight": -2.3856926853351434
+        },
+        {
+          "term": "2025 02",
+          "weight": -2.3654800824167412
+        },
+        {
+          "term": "about",
+          "weight": -2.3557659704674543
+        },
+        {
+          "term": "is",
+          "weight": -2.236149784690414
+        },
+        {
+          "term": "copyright",
+          "weight": -2.202334315353917
+        }
+      ]
+    },
+    "Education": {
+      "positive_terms": [
+        {
+          "term": "school",
+          "weight": 5.471367563837822
+        },
+        {
+          "term": "university",
+          "weight": 5.062504385571248
+        },
+        {
+          "term": "of",
+          "weight": 4.855670699119909
+        },
+        {
+          "term": "book",
+          "weight": 4.289300294896845
+        },
+        {
+          "term": "de",
+          "weight": 3.985839979995226
+        },
+        {
+          "term": "education",
+          "weight": 3.8197959223867928
+        },
+        {
+          "term": "and",
+          "weight": 3.644449522858488
+        },
+        {
+          "term": "data",
+          "weight": 3.6225409060992737
+        },
+        {
+          "term": "library",
+          "weight": 3.4562411189890825
+        },
+        {
+          "term": "books",
+          "weight": 3.306930316030274
+        },
+        {
+          "term": "browse",
+          "weight": 3.2781436344794552
+        },
+        {
+          "term": "pdf",
+          "weight": 2.962014916419917
+        }
+      ],
+      "negative_terms": [
+        {
+          "term": "casino",
+          "weight": -3.926396743506323
+        },
+        {
+          "term": "av",
+          "weight": -3.284370299774019
+        },
+        {
+          "term": "product",
+          "weight": -2.952997509832383
+        },
+        {
+          "term": "products",
+          "weight": -2.865765228541529
+        },
+        {
+          "term": "of index",
+          "weight": -2.6841239950541302
+        },
+        {
+          "term": "shop",
+          "weight": -2.5718599090872454
+        },
+        {
+          "term": "hotel",
+          "weight": -2.5345597631794385
+        },
+        {
+          "term": "price",
+          "weight": -2.5290095905048777
+        },
+        {
+          "term": "chan",
+          "weight": -2.5104629518412422
+        },
+        {
+          "term": "com",
+          "weight": -2.475151852347369
+        },
+        {
+          "term": "sex",
+          "weight": -2.3547873190271718
+        },
+        {
+          "term": "app",
+          "weight": -2.3067185933348515
+        }
+      ]
+    },
+    "Entertainment": {
+      "positive_terms": [
+        {
+          "term": "the",
+          "weight": 5.298352135381914
+        },
+        {
+          "term": "music",
+          "weight": 5.276941412774853
+        },
+        {
+          "term": "casino",
+          "weight": 5.1672493585191495
+        },
+        {
+          "term": "art",
+          "weight": 4.936805853624729
+        },
+        {
+          "term": "games",
+          "weight": 4.760150667853494
+        },
+        {
+          "term": "live",
+          "weight": 4.364400551871247
+        },
+        {
+          "term": "club",
+          "weight": 4.295236421143247
+        },
+        {
+          "term": "game",
+          "weight": 4.224235271310248
+        },
+        {
+          "term": "video",
+          "weight": 3.660878657106258
+        },
+        {
+          "term": "av",
+          "weight": 3.601847590822382
+        },
+        {
+          "term": "love",
+          "weight": 3.518496003953036
+        },
+        {
+          "term": "forum",
+          "weight": 3.514312360050791
+        }
+      ],
+      "negative_terms": [
+        {
+          "term": "pdf",
+          "weight": -2.831326268746763
+        },
+        {
+          "term": "products",
+          "weight": -2.8024816093816085
+        },
+        {
+          "term": "system",
+          "weight": -2.7799367721421504
+        },
+        {
+          "term": "business",
+          "weight": -2.7097983044207643
+        },
+        {
+          "term": "domain",
+          "weight": -2.694306761414347
+        },
+        {
+          "term": "services",
+          "weight": -2.5806535308356553
+        },
+        {
+          "term": "university",
+          "weight": -2.5496835835407357
+        },
+        {
+          "term": "research",
+          "weight": -2.5171474458566823
+        },
+        {
+          "term": "english",
+          "weight": -2.354328252681717
+        },
+        {
+          "term": "index of",
+          "weight": -2.3132635044046603
+        },
+        {
+          "term": "help",
+          "weight": -2.3053791634401137
+        },
+        {
+          "term": "data",
+          "weight": -2.1361655564129123
+        }
+      ]
+    },
+    "Government": {
+      "positive_terms": [
+        {
+          "term": "government",
+          "weight": 5.999128789720982
+        },
+        {
+          "term": "law",
+          "weight": 4.4231497590063
+        },
+        {
+          "term": "national",
+          "weight": 4.1638049346776675
+        },
+        {
+          "term": "county",
+          "weight": 3.7963527536609534
+        },
+        {
+          "term": "de",
+          "weight": 3.5720254487630183
+        },
+        {
+          "term": "council",
+          "weight": 3.545489062564422
+        },
+        {
+          "term": "state",
+          "weight": 3.463888481685393
+        },
+        {
+          "term": "president",
+          "weight": 3.3682206624865674
+        },
+        {
+          "term": "nr",
+          "weight": 3.359652862101267
+        },
+        {
+          "term": "nacional",
+          "weight": 3.1611047829875463
+        },
+        {
+          "term": "del",
+          "weight": 3.0726400869213446
+        },
+        {
+          "term": "of",
+          "weight": 3.010817228264122
+        }
+      ],
+      "negative_terms": [
+        {
+          "term": "av",
+          "weight": -3.25528148774359
+        },
+        {
+          "term": "com",
+          "weight": -2.879121708177103
+        },
+        {
+          "term": "product",
+          "weight": -2.8223512205055106
+        },
+        {
+          "term": "forum",
+          "weight": -2.815343457165599
+        },
+        {
+          "term": "art",
+          "weight": -2.6614707764875765
+        },
+        {
+          "term": "blog",
+          "weight": -2.642668014612578
+        },
+        {
+          "term": "it",
+          "weight": -2.5639791499744593
+        },
+        {
+          "term": "index",
+          "weight": -2.495128893684271
+        },
+        {
+          "term": "hd",
+          "weight": -2.494244803168188
+        },
+        {
+          "term": "music",
+          "weight": -2.4867689414711442
+        },
+        {
+          "term": "chan",
+          "weight": -2.382277277559699
+        },
+        {
+          "term": "new",
+          "weight": -2.285384571154143
+        }
+      ]
+    },
+    "Health": {
+      "positive_terms": [
+        {
+          "term": "health",
+          "weight": 9.068007518858598
+        },
+        {
+          "term": "medical",
+          "weight": 6.942889973844029
+        },
+        {
+          "term": "care",
+          "weight": 5.216710605843119
+        },
+        {
+          "term": "fitness",
+          "weight": 4.994333607219566
+        },
+        {
+          "term": "dr",
+          "weight": 4.50060179083638
+        },
+        {
+          "term": "hospital",
+          "weight": 4.452008180749512
+        },
+        {
+          "term": "medicine",
+          "weight": 4.353289093007179
+        },
+        {
+          "term": "yoga",
+          "weight": 4.041321360891753
+        },
+        {
+          "term": "covid",
+          "weight": 3.8650273218907385
+        },
+        {
+          "term": "food",
+          "weight": 3.811682590691437
+        },
+        {
+          "term": "therapy",
+          "weight": 3.630240522656835
+        },
+        {
+          "term": "covid 19",
+          "weight": 3.5203073659304702
+        }
+      ],
+      "negative_terms": [
+        {
+          "term": "av",
+          "weight": -3.3277045947824146
+        },
+        {
+          "term": "casino",
+          "weight": -2.6710627071514703
+        },
+        {
+          "term": "art",
+          "weight": -2.5707496451197898
+        },
+        {
+          "term": "2025",
+          "weight": -2.477529420482403
+        },
+        {
+          "term": "photo",
+          "weight": -2.452297479438252
+        },
+        {
+          "term": "game",
+          "weight": -2.2298249273889423
+        },
+        {
+          "term": "2013",
+          "weight": -2.2185163653900375
+        },
+        {
+          "term": "11",
+          "weight": -2.166528005620863
+        },
+        {
+          "term": "jpg",
+          "weight": -2.151878364651838
+        },
+        {
+          "term": "18",
+          "weight": -2.135552176560769
+        },
+        {
+          "term": "games",
+          "weight": -2.0705674328467203
+        },
+        {
+          "term": "ye",
+          "weight": -2.049934727890167
+        }
+      ]
+    },
+    "News": {
+      "positive_terms": [
+        {
+          "term": "news",
+          "weight": 19.027354779279843
+        },
+        {
+          "term": "noticias",
+          "weight": 4.642288608411376
+        },
+        {
+          "term": "tv",
+          "weight": 3.792753182973846
+        },
+        {
+          "term": "la",
+          "weight": 3.482803357979149
+        },
+        {
+          "term": "2023",
+          "weight": 3.292247782637554
+        },
+        {
+          "term": "del",
+          "weight": 3.068096559137564
+        },
+        {
+          "term": "president",
+          "weight": 2.94335986869688
+        },
+        {
+          "term": "2024",
+          "weight": 2.8685192704539997
+        },
+        {
+          "term": "rss",
+          "weight": 2.855235256552829
+        },
+        {
+          "term": "aastocks",
+          "weight": 2.8338289934375305
+        },
+        {
+          "term": "el",
+          "weight": 2.7553957024380074
+        },
+        {
+          "term": "actualites",
+          "weight": 2.7526683904257623
+        }
+      ],
+      "negative_terms": [
+        {
+          "term": "faq",
+          "weight": -3.4425107390665546
+        },
+        {
+          "term": "index",
+          "weight": -2.8481475634657643
+        },
+        {
+          "term": "my",
+          "weight": -2.7293745572057406
+        },
+        {
+          "term": "av",
+          "weight": -2.6378095594654587
+        },
+        {
+          "term": "copyright",
+          "weight": -2.618701466038842
+        },
+        {
+          "term": "top",
+          "weight": -2.6146703432030334
+        },
+        {
+          "term": "chan",
+          "weight": -2.6076906383685428
+        },
+        {
+          "term": "your",
+          "weight": -2.557659480379088
+        },
+        {
+          "term": "index of",
+          "weight": -2.554656419582559
+        },
+        {
+          "term": "forum",
+          "weight": -2.479997033349031
+        },
+        {
+          "term": "me",
+          "weight": -2.3652066547252812
+        },
+        {
+          "term": "you",
+          "weight": -2.340505065877778
+        }
+      ]
+    },
+    "Shop": {
+      "positive_terms": [
+        {
+          "term": "shop",
+          "weight": 8.455808988567265
+        },
+        {
+          "term": "products",
+          "weight": 8.023837589745739
+        },
+        {
+          "term": "product",
+          "weight": 7.890444923851576
+        },
+        {
+          "term": "sale",
+          "weight": 5.600585760449693
+        },
+        {
+          "term": "buy",
+          "weight": 5.221314270358993
+        },
+        {
+          "term": "00",
+          "weight": 4.996418054642798
+        },
+        {
+          "term": "price",
+          "weight": 4.4193206750376195
+        },
+        {
+          "term": "000",
+          "weight": 4.081889601066836
+        },
+        {
+          "term": "shopping",
+          "weight": 3.997591813369976
+        },
+        {
+          "term": "store",
+          "weight": 3.935519927431842
+        },
+        {
+          "term": "cart",
+          "weight": 3.8746319737841874
+        },
+        {
+          "term": "auto",
+          "weight": 3.620666193022149
+        }
+      ],
+      "negative_terms": [
+        {
+          "term": "forum",
+          "weight": -4.5107734534353865
+        },
+        {
+          "term": "av",
+          "weight": -3.1013410724172408
+        },
+        {
+          "term": "news",
+          "weight": -2.6635996296606197
+        },
+        {
+          "term": "del",
+          "weight": -2.59094341684979
+        },
+        {
+          "term": "of",
+          "weight": -2.5710910321437725
+        },
+        {
+          "term": "search",
+          "weight": -2.5580748563929383
+        },
+        {
+          "term": "data",
+          "weight": -2.4613970182066454
+        },
+        {
+          "term": "phpbb",
+          "weight": -2.4489808430657396
+        },
+        {
+          "term": "school",
+          "weight": -2.448247689543074
+        },
+        {
+          "term": "av av",
+          "weight": -2.4163869596961143
+        },
+        {
+          "term": "university",
+          "weight": -2.351879460475091
+        },
+        {
+          "term": "pixnet",
+          "weight": -2.335754292565221
+        }
+      ]
+    },
+    "Technology": {
+      "positive_terms": [
+        {
+          "term": "technology",
+          "weight": 6.703580006859426
+        },
+        {
+          "term": "digital",
+          "weight": 5.327886774840326
+        },
+        {
+          "term": "software",
+          "weight": 5.135185095963087
+        },
+        {
+          "term": "android",
+          "weight": 4.446848272886509
+        },
+        {
+          "term": "ai",
+          "weight": 4.402426779153444
+        },
+        {
+          "term": "product",
+          "weight": 4.352592750528516
+        },
+        {
+          "term": "pc",
+          "weight": 4.289343627876117
+        },
+        {
+          "term": "led",
+          "weight": 4.287555563077544
+        },
+        {
+          "term": "system",
+          "weight": 4.081371352078628
+        },
+        {
+          "term": "linux",
+          "weight": 4.051756249924798
+        },
+        {
+          "term": "tech",
+          "weight": 3.8002404610634275
+        },
+        {
+          "term": "engineering",
+          "weight": 3.7435018826949613
+        }
+      ],
+      "negative_terms": [
+        {
+          "term": "av",
+          "weight": -3.5221717412960496
+        },
+        {
+          "term": "casino",
+          "weight": -2.7477696691597453
+        },
+        {
+          "term": "av av",
+          "weight": -2.4764635649777365
+        },
+        {
+          "term": "club",
+          "weight": -2.333589127703615
+        },
+        {
+          "term": "sex",
+          "weight": -2.178167656346533
+        },
+        {
+          "term": "pixnet",
+          "weight": -2.1546328420441787
+        },
+        {
+          "term": "health",
+          "weight": -2.104278651667203
+        },
+        {
+          "term": "of index",
+          "weight": -2.0801072777960954
+        },
+        {
+          "term": "her",
+          "weight": -2.0440597109834573
+        },
+        {
+          "term": "love",
+          "weight": -2.0338129459971372
+        },
+        {
+          "term": "object",
+          "weight": -1.8986629731998226
+        },
+        {
+          "term": "book",
+          "weight": -1.844977926414673
+        }
+      ]
+    },
+    "Travel": {
+      "positive_terms": [
+        {
+          "term": "travel",
+          "weight": 10.52572391725043
+        },
+        {
+          "term": "hotel",
+          "weight": 9.39442830690462
+        },
+        {
+          "term": "tourism",
+          "weight": 5.614903572898997
+        },
+        {
+          "term": "in",
+          "weight": 5.152947993750144
+        },
+        {
+          "term": "turismo",
+          "weight": 5.028446288163124
+        },
+        {
+          "term": "tour",
+          "weight": 4.7791228582108065
+        },
+        {
+          "term": "camping",
+          "weight": 4.127460735455004
+        },
+        {
+          "term": "tours",
+          "weight": 3.937844220278721
+        },
+        {
+          "term": "airport",
+          "weight": 3.872401989138659
+        },
+        {
+          "term": "bike",
+          "weight": 3.7926694751125583
+        },
+        {
+          "term": "eur",
+          "weight": 3.78342490058374
+        },
+        {
+          "term": "trip",
+          "weight": 3.7606910148436414
+        }
+      ],
+      "negative_terms": [
+        {
+          "term": "av",
+          "weight": -3.1260789794905324
+        },
+        {
+          "term": "qq",
+          "weight": -2.2573396340233516
+        },
+        {
+          "term": "online",
+          "weight": -2.159026077170317
+        },
+        {
+          "term": "product",
+          "weight": -2.1494246735560933
+        },
+        {
+          "term": "news",
+          "weight": -2.098458051782398
+        },
+        {
+          "term": "download",
+          "weight": -2.0664564521956725
+        },
+        {
+          "term": "university",
+          "weight": -2.023493564422309
+        },
+        {
+          "term": "media",
+          "weight": -1.9182453434825861
+        },
+        {
+          "term": "04",
+          "weight": -1.8479760719130147
+        },
+        {
+          "term": "by",
+          "weight": -1.826246862799853
+        },
+        {
+          "term": "19",
+          "weight": -1.7868891316603575
+        },
+        {
+          "term": "products",
+          "weight": -1.7696268550552023
+        }
+      ]
+    },
+    "Uncategorized": {
+      "positive_terms": [
+        {
+          "term": "domain",
+          "weight": 3.2078980075766657
+        },
+        {
+          "term": "of index",
+          "weight": 2.8426085121671836
+        },
+        {
+          "term": "qq",
+          "weight": 2.612049085346149
+        },
+        {
+          "term": "jpg",
+          "weight": 2.5844623518349956
+        },
+        {
+          "term": "uncategorized",
+          "weight": 2.510978059580113
+        },
+        {
+          "term": "copyright",
+          "weight": 2.4829671906227473
+        },
+        {
+          "term": "object",
+          "weight": 2.475408856259806
+        },
+        {
+          "term": "365",
+          "weight": 2.2092973889902994
+        },
+        {
+          "term": "admin",
+          "weight": 2.1335980565289487
+        },
+        {
+          "term": "404",
+          "weight": 2.1189700890603027
+        },
+        {
+          "term": "pixnet",
+          "weight": 2.092783040007789
+        },
+        {
+          "term": "site",
+          "weight": 2.0590611946645248
+        }
+      ],
+      "negative_terms": [
+        {
+          "term": "de",
+          "weight": -8.796569880576168
+        },
+        {
+          "term": "and",
+          "weight": -6.92977597719253
+        },
+        {
+          "term": "the",
+          "weight": -5.981627436609144
+        },
+        {
+          "term": "forum",
+          "weight": -5.3417895494479115
+        },
+        {
+          "term": "of",
+          "weight": -4.994376750375488
+        },
+        {
+          "term": "news",
+          "weight": -4.218386733075187
+        },
+        {
+          "term": "di",
+          "weight": -4.182559268373285
+        },
+        {
+          "term": "for",
+          "weight": -4.03350132207387
+        },
+        {
+          "term": "na",
+          "weight": -3.8292672734091746
+        },
+        {
+          "term": "und",
+          "weight": -3.680038149004808
+        },
+        {
+          "term": "product",
+          "weight": -3.6002289167732564
+        },
+        {
+          "term": "products",
+          "weight": -3.3890487567655065
+        }
+      ]
+    },
+    "Work": {
+      "positive_terms": [
+        {
+          "term": "business",
+          "weight": 8.468441797110874
+        },
+        {
+          "term": "work",
+          "weight": 7.704198833287811
+        },
+        {
+          "term": "job",
+          "weight": 6.133888172637756
+        },
+        {
+          "term": "jobs",
+          "weight": 5.646588978043944
+        },
+        {
+          "term": "marketing",
+          "weight": 5.506862591003603
+        },
+        {
+          "term": "services",
+          "weight": 4.965701832172876
+        },
+        {
+          "term": "management",
+          "weight": 4.918010522887482
+        },
+        {
+          "term": "service",
+          "weight": 4.247187425405989
+        },
+        {
+          "term": "office",
+          "weight": 4.049826832717172
+        },
+        {
+          "term": "design",
+          "weight": 3.980280801459572
+        },
+        {
+          "term": "solutions",
+          "weight": 3.8019950595424015
+        },
+        {
+          "term": "__ copyright",
+          "weight": 3.7795152794422253
+        }
+      ],
+      "negative_terms": [
+        {
+          "term": "the",
+          "weight": -2.89238092737014
+        },
+        {
+          "term": "forum",
+          "weight": -2.8711404113737333
+        },
+        {
+          "term": "index",
+          "weight": -2.736517937749052
+        },
+        {
+          "term": "search",
+          "weight": -2.399701510552452
+        },
+        {
+          "term": "rss",
+          "weight": -2.381644362232901
+        },
+        {
+          "term": "ru",
+          "weight": -2.367910872202449
+        },
+        {
+          "term": "this",
+          "weight": -2.35399552268526
+        },
+        {
+          "term": "casino",
+          "weight": -2.213650883781944
+        },
+        {
+          "term": "art",
+          "weight": -2.1956013064880686
+        },
+        {
+          "term": "chan",
+          "weight": -2.1655768692111135
+        },
+        {
+          "term": "play",
+          "weight": -2.154335610267918
+        },
+        {
+          "term": "faq",
+          "weight": -2.102019544580173
+        }
+      ]
+    }
+  },
+  "runtime": {
+    "python": "3.14.3",
+    "scikit_learn": "1.9.1",
+    "vectorizer_and_validation_transform_seconds": 14.891073900012998,
+    "selected_model_test_transform_and_inference_seconds": 1.2346597999858204,
+    "test_rows_per_second": 4978.699395631571
+  },
+  "limitations": [
+    "Labels are automatically generated by the source publisher and have not been independently reviewed.",
+    "The 11 available categories do not include gaming, music, video, or adult-content classes.",
+    "Thresholds are tuned on validation data; test data is kept separate for final evaluation.",
+    "Hostname grouping reduces page-level leakage but does not guarantee registrable-domain separation across every subdomain."
+  ],
+  "model_file": "models\\website_classifier.joblib",
+  "model_format_note": "Joblib artifacts must only be loaded from trusted sources.",
+  "explanation_note": "Top positive/negative TF-IDF weights show learned text associations, not causal explanations."
+}

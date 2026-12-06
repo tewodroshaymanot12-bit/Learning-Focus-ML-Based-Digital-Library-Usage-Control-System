@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Learning Focus</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <h1>Learning Focus</h1>
+      <p class="privacy">Classification reads only this page's title and meta description when you ask. They are sent to the local service and are not saved.</p>
+
+      <section aria-labelledby="classifier-heading">
+        <h2 id="classifier-heading">Local suggestions</h2>
+        <p class="privacy">The local service supplies authentication to this extension; the token is not displayed or stored in extension settings.</p>
+        <button id="classify" type="button">Classify this page</button>
+        <div id="suggestions" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="blocking-heading">
+        <h2 id="blocking-heading">Your block rules</h2>
+        <p id="current-site"></p>
+        <button id="block-site" type="button">Block this domain and subdomains</button>
+        <ul id="blocked-sites"></ul>
+      </section>
+
+      <p id="status" role="status" aria-live="polite"></p>
+      <p class="notice">Suggestions never block sites. Only rules you add here block traffic; remove a rule below to unblock its domain.</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

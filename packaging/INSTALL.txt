@@ -1,0 +1,17 @@
+Learning Focus — offline Windows installation
+
+Install
+1. Run LearningFocus-Setup-x64.exe. It installs per-user and does not require administrator rights.
+2. Open Chrome, visit chrome://extensions, turn on Developer mode, and choose Load unpacked.
+3. Select the extension folder inside the installed Learning Focus directory.
+4. Copy the extension ID shown on chrome://extensions.
+5. From the Start menu, start "Learning Focus Bridge" and paste that ID on first run. Keep its window open.
+6. Start "Learning Focus Dashboard".
+
+The bridge, classifier model, and dashboard runtime are included; no Python or .NET installation is needed.
+Each computer stores its own extension rules, bridge token, sessions, and activity. This package does not
+synchronize data between computers. To remove the app, use Windows Installed apps; the uninstaller keeps
+your data under %LOCALAPPDATA%\LearningFocus.
+
+Website classification is advisory. Explicit domain rules are handled by the Chrome extension. Application
+rules request a graceful close only and cannot guarantee that an app exits.

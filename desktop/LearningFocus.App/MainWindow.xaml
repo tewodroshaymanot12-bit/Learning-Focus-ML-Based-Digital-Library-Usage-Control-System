@@ -1,0 +1,243 @@
+<Window x:Class="LearningFocus.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Learning Focus Dashboard"
+        Height="760"
+        Width="1120"
+        MinHeight="620"
+        MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F7FB">
+    <Window.Resources>
+        <Style x:Key="MetricCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#DCE4EF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="0,0,12,0"/>
+        </Style>
+        <Style x:Key="SectionCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#DCE4EF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Learning Focus" FontSize="26" FontWeight="SemiBold" Foreground="#172033"/>
+                <TextBlock Text="Your local study and website-rule overview" Margin="0,4,0,0" Foreground="#53627A"/>
+            </StackPanel>
+            <TextBlock x:Name="BridgeStatusText"
+                       Grid.Column="1"
+                       VerticalAlignment="Center"
+                       Margin="0,0,18,0"
+                       Foreground="#53627A"
+                       Text="Checking local service…"/>
+            <Button x:Name="RefreshButton"
+                    Grid.Column="2"
+                    Width="100"
+                    Height="36"
+                    Content="Refresh"
+                    Click="RefreshButton_Click"/>
+        </Grid>
+
+        <Border Grid.Row="1" Style="{StaticResource SectionCard}" Margin="0,0,0,18">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Study (min)" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBox x:Name="StudyMinutesInput" Grid.Column="1" Text="25" Width="56" Margin="0,0,12,0"/>
+                <TextBlock Grid.Column="2" Text="Break (min)" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBox x:Name="BreakMinutesInput" Grid.Column="3" Text="5" Width="56" Margin="0,0,12,0"/>
+                <Button x:Name="StartSessionButton" Grid.Column="4" Content="Start session" Padding="10,5" Margin="0,0,6,0" Click="StartSessionButton_Click"/>
+                <Button x:Name="PauseSessionButton" Grid.Column="5" Content="Pause" Padding="10,5" Margin="0,0,6,0" IsEnabled="False" Click="PauseSessionButton_Click"/>
+                <Button x:Name="ResumeSessionButton" Grid.Column="6" Content="Resume" Padding="10,5" Margin="0,0,6,0" IsEnabled="False" Click="ResumeSessionButton_Click"/>
+                <Button x:Name="StopSessionButton" Grid.Column="7" Content="Stop" Padding="10,5" IsEnabled="False" Click="StopSessionButton_Click"/>
+            </Grid>
+        </Border>
+
+        <UniformGrid Grid.Row="2" Columns="4" Margin="0,0,0,18">
+            <Border Style="{StaticResource MetricCard}">
+                <StackPanel>
+                    <TextBlock Text="Active website rules" Foreground="#53627A"/>
+                    <TextBlock x:Name="WebsiteRuleCountText" Text="—" FontSize="25" FontWeight="SemiBold" Margin="0,8,0,3"/>
+                    <TextBlock Text="Synced from the browser extension" Foreground="#65738A" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource MetricCard}">
+                <StackPanel>
+                    <TextBlock Text="Study time" Foreground="#53627A"/>
+                    <TextBlock x:Name="StudyTimeText" Text="No active session" FontSize="20" FontWeight="SemiBold" Margin="0,8,0,3"/>
+                    <TextBlock x:Name="StudyPhaseText" Text="Start a session to track study time" Foreground="#65738A" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource MetricCard}">
+                <StackPanel>
+                    <TextBlock Text="App block requests" Foreground="#53627A"/>
+                    <TextBlock x:Name="BlockedAttemptsText" Text="0" FontSize="20" FontWeight="SemiBold" Margin="0,8,0,3"/>
+                    <TextBlock Text="Website attempts are not tracked" Foreground="#65738A" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource MetricCard}" Margin="0">
+                <StackPanel>
+                    <TextBlock Text="Application activity" Foreground="#53627A"/>
+                    <TextBlock x:Name="ApplicationActivityText" Text="Monitoring off" FontSize="20" FontWeight="SemiBold" Margin="0,8,0,3"/>
+                    <TextBlock Text="Foreground app name only; no titles or input" Foreground="#65738A" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <TabControl Grid.Row="3">
+            <TabItem Header="Websites">
+        <Grid Margin="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.15*"/>
+                <ColumnDefinition Width="0.85*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Style="{StaticResource SectionCard}" Margin="0,0,14,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Website rules" FontSize="18" FontWeight="SemiBold" Foreground="#172033"/>
+                        <TextBlock x:Name="WebsiteRulesStatusText"
+                                   Text="Waiting for extension sync"
+                                   Margin="0,4,0,12"
+                                   Foreground="#65738A"/>
+                    </StackPanel>
+                    <Grid Grid.Row="1">
+                        <TextBlock x:Name="EmptyRulesText"
+                                   Text="Open the Learning Focus extension to sync your configured website rules."
+                                   Foreground="#65738A"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Top"
+                                   Margin="0,8,0,0"/>
+                        <ListBox x:Name="WebsiteRulesList"
+                                 Visibility="Collapsed"
+                                 BorderThickness="0"
+                                 Background="Transparent"
+                                 Padding="0">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}"
+                                               Padding="4,7"
+                                               Foreground="#25354B"
+                                               TextWrapping="Wrap"/>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource SectionCard}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Website rule changes" FontSize="18" FontWeight="SemiBold" Foreground="#172033"/>
+                        <TextBlock Text="Last 7 days (UTC); this is not a blocked-attempt count."
+                                   Margin="0,4,0,12"
+                                   Foreground="#65738A"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <ListBox x:Name="RuleChangesList"
+                             Grid.Row="1"
+                             BorderThickness="0"
+                             Background="Transparent"
+                             Padding="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Summary}"
+                                           Padding="4,7"
+                                           Foreground="#25354B"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+        </Grid>
+            </TabItem>
+            <TabItem Header="Applications">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource SectionCard}" Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock Text="Application rules" FontSize="18" FontWeight="SemiBold" Foreground="#172033"/>
+                            <CheckBox x:Name="ApplicationMonitoringCheckBox"
+                                      Content="Enable foreground app monitoring during active study time"
+                                      Margin="0,10,0,8"
+                                      Checked="ApplicationMonitoringCheckBox_Changed"
+                                      Unchecked="ApplicationMonitoringCheckBox_Changed"/>
+                            <TextBlock Text="Blocked apps receive a graceful close request only. Learning Focus never force-terminates a process."
+                                       Foreground="#65738A"
+                                       TextWrapping="Wrap"
+                                       Margin="0,0,0,8"/>
+                            <DockPanel Margin="0,0,0,8">
+                                <Button DockPanel.Dock="Right" Content="Add block rule" Padding="10,5" Click="AddApplicationRuleButton_Click"/>
+                                <TextBox x:Name="ApplicationNameInput" Margin="0,0,8,0" ToolTip="Process name, e.g. game.exe"/>
+                            </DockPanel>
+                            <ListBox x:Name="ApplicationRulesList" MinHeight="130"/>
+                            <Button Content="Remove selected rule" HorizontalAlignment="Left" Padding="10,5" Margin="0,8,0,0" Click="RemoveApplicationRuleButton_Click"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource SectionCard}">
+                        <StackPanel>
+                            <TextBlock Text="Application activity (last 7 days)" FontSize="18" FontWeight="SemiBold" Foreground="#172033"/>
+                            <TextBlock Text="Only foreground executable names are recorded while monitoring is enabled and a study session is active."
+                                       Margin="0,6,0,10"
+                                       Foreground="#65738A"
+                                       TextWrapping="Wrap"/>
+                            <ListBox x:Name="ApplicationActivityList" MinHeight="180">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Summary}" Padding="4,7" Foreground="#25354B"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <TextBlock x:Name="StatusText"
+                   Grid.Row="4"
+                   Margin="0,16,0,0"
+                   Foreground="#53627A"
+                   TextWrapping="Wrap"/>
+    </Grid>
+</Window>

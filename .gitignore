@@ -1,0 +1,12 @@
+data/raw/
+data/processed/
+data/local/
+models/
+dist/
+packaging/work/
+__pycache__/
+*.py[cod]
+**/bin/
+**/obj/
+.venv/
+.env

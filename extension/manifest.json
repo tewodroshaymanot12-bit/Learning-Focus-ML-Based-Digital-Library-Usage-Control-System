@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Learning Focus",
+  "version": "0.1.0",
+  "description": "Locally classify page metadata and manage user-confirmed domain blocks.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*"
+  ],
+  "action": {
+    "default_title": "Learning Focus",
+    "default_popup": "popup.html"
+  }
+}
